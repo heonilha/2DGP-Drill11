@@ -19,6 +19,7 @@ FRAMES_PER_ACTION = 10.0
 
 animation_names = ['Walk']
 
+
 class Zombie:
     images = None
 
@@ -33,10 +34,12 @@ class Zombie:
         self.load_images()
         self.frame = random.randint(0, 9)
         self.dir = random.choice([-1,1])
-
+        self.size_x = 200
+        self.size_y = 200
 
     def get_bb(self):
-        return self.x - 60, self.y - 100, self.x + 60, self.y + 100
+
+        return self.x - self.size_x*0.3, self.y - self.size_y * 0.5, self.x + self.size_x*0.3, self.y + self.size_y * 0.5
 
     def update(self):
         self.frame = (self.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % FRAMES_PER_ACTION
@@ -51,9 +54,9 @@ class Zombie:
 
     def draw(self):
         if self.dir < 0:
-            Zombie.images['Walk'][int(self.frame)].composite_draw(0, 'h', self.x, self.y, 200, 200)
+            Zombie.images['Walk'][int(self.frame)].composite_draw(0, 'h', self.x, self.y, self.size_x,self.size_y )
         else:
-            Zombie.images['Walk'][int(self.frame)].draw(self.x, self.y, 200, 200)
+            Zombie.images['Walk'][int(self.frame)].draw(self.x, self.y, self.size_x,self.size_y )
         draw_rectangle(*self.get_bb())
 
     def handle_event(self, event):
@@ -65,5 +68,10 @@ class Zombie:
             if other.stopped:
                 pass
             else:
-                game_world.remove_object(self)
+                self.size_x-=100
+                self.size_y-=100
+                self.y-=50
+                if self.size_x<=0 or self.size_y<=0:
+                    game_world.remove_object(self)
+
 
