@@ -3,6 +3,7 @@ from sdl2 import SDL_KEYDOWN, SDLK_SPACE, SDLK_RIGHT, SDL_KEYUP, SDLK_LEFT
 
 import game_world
 import game_framework
+import play_mode
 
 from ball import Ball
 from state_machine import StateMachine
@@ -154,3 +155,5 @@ class Boy:
     def handle_collision(self, group, other):
         if group == 'boy:ball':
                 self.ball_count += 1
+        if group == 'boy:zombie':
+            play_mode.finish()
